@@ -64,9 +64,15 @@ def main() -> int:
     print("discussion.md: Limitations -> 4.7; Conclusions folded to a run-in paragraph")
 
     # Failure section: demoted to a Discussion subsection, its own subsection to H3.
+    # Anchor both rewrites at line start: `"## Coarse-graining statement"` is a substring of
+    # `"### Coarse-graining statement"`, so a plain str.replace added one more `#` on every
+    # run (the source reached seven, and the docx printed them literally). A regex that
+    # normalises to exactly three makes the step idempotent.
     f = (MS / "failure_and_coarsegraining.md").read_text(encoding="utf-8")
-    f = f.replace("# How this model fails", "## 4.6 How this model fails", 1)
-    f = f.replace("## Coarse-graining statement", "### Coarse-graining statement", 1)
+    f = re.sub(r"^#+ How this model fails$", "## 4.6 How this model fails", f,
+               count=1, flags=re.MULTILINE)
+    f = re.sub(r"^#+ Coarse-graining statement$", "### Coarse-graining statement", f,
+               count=1, flags=re.MULTILINE)
     (MS / "failure_and_coarsegraining.md").write_text(f, encoding="utf-8")
     print("failure_and_coarsegraining.md: H1 -> 4.6, nested H2 -> H3")
 

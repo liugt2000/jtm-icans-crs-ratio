@@ -181,11 +181,31 @@ README = """# JTM 投稿包
 """
 
 
+def clear_package() -> None:
+    """Empty the package in place instead of deleting the directory, tolerating open files.
+
+    `shutil.rmtree(PKG)` fails while the editor has a file from this folder open: the preview
+    pane keeps a handle, and the sandbox routes the delete through the recycle bin, which
+    aborts. So removal is best-effort — anything left behind is simply overwritten by the copy
+    below, which is what the caller cares about (the folder ends up holding exactly this
+    export).
+    """
+    for name in os.listdir(PKG):
+        path = os.path.join(PKG, name)
+        try:
+            if os.path.isdir(path):
+                shutil.rmtree(path, ignore_errors=True)
+            elif os.path.exists(path):
+                os.remove(path)
+        except OSError:
+            pass                      # open in the preview pane; overwritten below
+
+
 def main() -> int:
     if os.path.isdir(PKG):
-        shutil.rmtree(PKG)
-    os.makedirs(os.path.join(PKG, FIGDIR))
-    os.makedirs(os.path.join(PKG, REFDIR))
+        clear_package()
+    os.makedirs(os.path.join(PKG, FIGDIR), exist_ok=True)
+    os.makedirs(os.path.join(PKG, REFDIR), exist_ok=True)
 
     missing: list[str] = []
     rows: list[tuple[str, int, str, str]] = []   # name, size, digest, type

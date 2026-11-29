@@ -1026,7 +1026,7 @@ than discovered by a reader.
    vector copy number, binder affinity, lymphodepletion intensity, or year of approval. With two
    CD28 products, both CD19 and both in lymphoma, none is separable.
 
-####### Coarse-graining statement
+### Coarse-graining statement
 
 *Scale.* The model is at the tissue scale: three lumped compartments (effector burden, systemic
 cytokine exposure, endothelial injury) integrated over weeks, with no spatial or cellular

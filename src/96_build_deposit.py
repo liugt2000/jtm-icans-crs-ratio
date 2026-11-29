@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 DEP = HERE / "deposit"
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 
 # Third-party inputs we may redistribute. Everything else under data/ stays out.
 DATA_INCLUDE = [

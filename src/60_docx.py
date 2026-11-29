@@ -344,6 +344,17 @@ def main(argv: list[str] | None = None) -> int:
             i += 1
             continue
 
+        # A line of four or more hashes is not valid Markdown, but it used to reach the renderer
+        # (a str.replace loop kept deepening one heading) and came out as literal "#######" in
+        # the submitted file. Emit a bold label instead of ever printing hashes.
+        if re.match(r"^#{4,} \S", s):
+            flush()
+            p = doc.add_paragraph()
+            r = p.add_run(re.sub(r"^#+ ", "", s).strip())
+            r.bold = True
+            i += 1
+            continue
+
         # table block
         if is_table_line(s):
             flush()
