@@ -121,13 +121,17 @@ def main() -> int:
         read(MS, "declarations.md"),
         "\n---\n",
         "# Additional files\n\n",
-        f"**Additional file 1. Supplementary tables S1\u2013S13.** Thirteen tables carrying the\n"
+        f"**Additional file 1. Supplementary tables S1\u2013S13.**\n"
+        "File format: Microsoft Word (.docx).\n"
+        "Thirteen tables carrying the\n"
         "substance-key normalisation, the exposure-role sensitivity, the EBGM hyperparameters, the\n"
         "endothelial quality gate, the gene modules, the all-pairs proximity statistics, the\n"
         "pre-2018 coding sensitivity, the leave-one-product-out prediction, the EudraVigilance\n"
         "replication, the reporting strata, the severity proxy, the model parameters and the\n"
         f"positive control for the network null.\n",
-        "**Additional file 2. RECORD/STROBE checklist.** The completed checklist for this\n"
+        "**Additional file 2. RECORD/STROBE checklist.**\n"
+        "File format: Microsoft Word (.docx).\n"
+        "The completed checklist for this\n"
         "case-level pharmacovigilance analysis, item by item against the section of the manuscript\n"
         f"where each item is addressed.",
         "\n---\n",

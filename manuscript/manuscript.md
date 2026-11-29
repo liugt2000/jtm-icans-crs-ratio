@@ -1223,14 +1223,18 @@ full responsibility for the content, including the text, the code and the result
 # Additional files
 
 
-**Additional file 1. Supplementary tables S1–S13.** Thirteen tables carrying the
+**Additional file 1. Supplementary tables S1–S13.**
+File format: Microsoft Word (.docx).
+Thirteen tables carrying the
 substance-key normalisation, the exposure-role sensitivity, the EBGM hyperparameters, the
 endothelial quality gate, the gene modules, the all-pairs proximity statistics, the
 pre-2018 coding sensitivity, the leave-one-product-out prediction, the EudraVigilance
 replication, the reporting strata, the severity proxy, the model parameters and the
 positive control for the network null.
 
-**Additional file 2. RECORD/STROBE checklist.** The completed checklist for this
+**Additional file 2. RECORD/STROBE checklist.**
+File format: Microsoft Word (.docx).
+The completed checklist for this
 case-level pharmacovigilance analysis, item by item against the section of the manuscript
 where each item is addressed.
 
