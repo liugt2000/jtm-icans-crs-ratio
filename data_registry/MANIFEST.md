@@ -37,13 +37,11 @@ Every file the analysis reads or writes, with its SHA-256 digest. Rows with `rol
 | `out/ev_probe.json` | 2,919 | `04677d3e0936c4ab` | derived_output |  | 2026-11-17T06:19:44Z |
 | `out/ev_replication.json` | 6,983 | `4063f925cd44815a` | derived_output |  | 2026-11-21T00:46:31Z |
 | `out/ev_substance_index.csv` | 1,198,590 | `c2d3ca321e89ded3` | derived_output |  | 2026-11-17T06:21:10Z |
+| `out/github_public_release.json` | 187 | `00bd8cffc7d46ff2` | derived_output |  | 2026-11-26T07:55:01Z |
 | `out/holdout.json` | 2,394 | `d4777c3ca38ba297` | derived_output |  | 2026-11-20T23:07:09Z |
 | `out/holdout_products.csv` | 420 | `7b26a8198aff101f` | derived_output |  | 2026-11-20T23:07:09Z |
-| `out/legacy_count_reconciliation.json` | 109 | `74ba075a121beaf3` | derived_output |  | 2026-11-20T23:18:55Z |
-| `out/legacy_pages.log` | 0 | `e3b0c44298fc1c14` | derived_output |  | 2026-11-20T23:21:27Z |
 | `out/legacy_products.csv` | 2,807 | `ed2d4f5c37446f39` | derived_output |  | 2026-11-20T23:49:49Z |
 | `out/legacy_pt.json` | 2,063 | `b5fa18f18d29b62e` | derived_output |  | 2026-11-20T23:49:53Z |
-| `out/legacy_run.log` | 835 | `615c96d90eafc439` | derived_output |  | 2026-11-20T23:17:26Z |
 | `out/localisation_hpa.json` | 2,589 | `f17c50e8d3a1415f` | derived_output |  | 2026-11-16T09:13:02Z |
 | `out/localisation_per_gene.csv` | 9,116 | `c78579bcc03de3c8` | derived_output |  | 2026-11-16T09:13:02Z |
 | `out/model_beta.json` | 459 | `3231982822694a10` | derived_output |  | 2026-11-25T08:44:25Z |
@@ -60,14 +58,12 @@ Every file the analysis reads or writes, with its SHA-256 digest. Rows with `rol
 | `out/perturbation_validation.json` | 16,816 | `a31a1a23d512bcb6` | derived_output |  | 2026-11-16T09:11:34Z |
 | `out/positive_control.csv` | 14,271 | `f23dad056d6ea8e2` | derived_output |  | 2026-11-25T14:20:52Z |
 | `out/positive_control.json` | 63,311 | `37e824db948101a5` | derived_output |  | 2026-11-25T14:20:52Z |
-| `out/positive_control.log` | 10,616 | `386b3d49ee79b3ad` | derived_output |  | 2026-11-25T14:20:52Z |
 | `out/positive_control_samples.npz` | 479,147 | `50c63c3ba8dea73a` | derived_output |  | 2026-11-25T14:20:52Z |
 | `out/positive_control_summary.json` | 4,935 | `eb6f75d87568f92c` | derived_output |  | 2026-11-25T14:25:33Z |
 | `out/power_network.json` | 958 | `460a5c5ab2511e52` | derived_output |  | 2026-11-16T09:19:04Z |
 | `out/prediction_decidability.json` | 1,041 | `fd9f11dac17e5f85` | derived_output |  | 2026-11-20T22:56:37Z |
 | `out/prediction_rule.json` | 2,967 | `5d124acba1a45671` | derived_output |  | 2026-11-20T23:07:11Z |
 | `out/pull_meta.json` | 582 | `e14ecbdf0bea1405` | derived_output |  | 2026-11-16T08:47:53Z |
-| `out/refs_run.log` | 1,845 | `53baef9efd76817d` | derived_output |  | 2026-11-16T10:00:25Z |
 | `out/refs_verification.csv` | 3,086 | `6b0a0568cf7e1c44` | derived_output |  | 2026-11-16T10:06:54Z |
 | `out/signals.csv` | 83,610 | `8e51cb280e3f83ab` | derived_output |  | 2026-11-16T08:51:21Z |
 | `out/specification_curve.csv` | 1,210 | `b95fd8440a645c02` | derived_output |  | 2026-11-25T08:48:26Z |
@@ -77,4 +73,4 @@ Every file the analysis reads or writes, with its SHA-256 digest. Rows with `rol
 
 Excluded from the manifest because they are regenerable network responses, not analysis inputs: `out/refs_crossref` (75 files), `out/refs_verify` (24 files). They are deposited alongside so that the reference-resolution steps in `src/71`–`src/72` can be audited without re-querying Crossref.
 
-*70 files. Full 64-character digests in `manifest.csv` and `manifest.json`.*
+*66 files. Full 64-character digests in `manifest.csv` and `manifest.json`.*

@@ -51,9 +51,12 @@ ROLE = {
 }
 
 # Files that sit beside the results but are not results: text dumps made while checking a
-# docx, and the JSON/PNG bookkeeping of the Zenodo upload. Including them made the
-# aggregate digest change every time the paper was rebuilt or re-released.
-EXCLUDE_GLOBS = ("out/zenodo_*", "out/*_dump.txt")
+# docx, the JSON/PNG bookkeeping of the Zenodo upload, console logs, and the one output that
+# snapshots a live openFDA query. Including them made the aggregate digest change every time
+# the paper was rebuilt or re-released, and a log records when a run happened rather than what
+# it computed -- a second run would not produce it.
+EXCLUDE_GLOBS = ("out/zenodo_*", "out/*_dump.txt", "out/*.log",
+                 "out/legacy_count_reconciliation.json")
 
 
 def sha256(path: pathlib.Path) -> str:

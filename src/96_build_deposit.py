@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 DEP = HERE / "deposit"
 
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 
 # Third-party inputs we may redistribute. Everything else under data/ stays out.
 DATA_INCLUDE = [
@@ -167,8 +167,16 @@ def payload() -> None:
             print("    ! missing input", name)
     print("  data/         %3d files (third-party inputs excluded)" % n)
 
-    print("  out/          %3d files" % copy_tree(HERE / "out", DEP / "out",
-                                                  exclude=("zenodo_*.json", "zenodo_*.png")))
+    # out/ is the directory the deposit calls deterministic, so only computed objects go in.
+    # Three kinds of file are kept out: publication bookkeeping for Zenodo (zenodo_*), text
+    # dumps made to diff the docx against the sources (*_dump.txt), and console logs (*.log).
+    # The logs are evidence that a run happened, not something a later run would reproduce.
+    # legacy_count_reconciliation.json is excluded too: it snapshots live openFDA totals and
+    # now lives in audit/.
+    print("  out/          %3d files" % copy_tree(
+        HERE / "out", DEP / "out",
+        exclude=("zenodo_*.json", "zenodo_*.png", "*_dump.txt", "*.log",
+                 "legacy_count_reconciliation.json")))
     print("  figs/         %3d files" % copy_tree(HERE / "figs", DEP / "figs"))
     print("  data_registry/%3d files" % copy_tree(HERE / "data_registry", DEP / "data_registry"))
 
@@ -199,12 +207,17 @@ def payload() -> None:
     else:
         print("    ! pre-specified plan not found next to the project directory")
 
-    # The reference audit table, cited in the Declarations. Its per-DOI cache is not needed.
-    audit = HERE / "audit" / "refs_pubmed.csv"
-    if audit.exists():
-        (DEP / "audit").mkdir(exist_ok=True)
-        shutil.copy2(audit, DEP / "audit" / "refs_pubmed.csv")
-        print("  audit/          1 file (per-reference verification)")
+    # Two audit artefacts, both cited. The per-DOI cache behind refs_pubmed.csv is not needed.
+    # legacy_count_reconciliation.json belongs here rather than in out/: it records live openFDA
+    # totals at the moment of the query, so it cannot be a deterministic output.
+    (DEP / "audit").mkdir(exist_ok=True)
+    n_audit = 0
+    for name in ("refs_pubmed.csv", "legacy_count_reconciliation.json"):
+        src = HERE / "audit" / name
+        if src.exists():
+            shutil.copy2(src, DEP / "audit" / name)
+            n_audit += 1
+    print("  audit/        %3d files (per-reference verification, live-query snapshot)" % n_audit)
 
 
 def requirements() -> None:
@@ -381,7 +394,13 @@ def checksums() -> None:
         if p.name == "checksums.sha256":
             continue
         rows.append(f"{sha256(p)}  {p.relative_to(DEP).as_posix()}")
-    (DEP / "checksums.sha256").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    # newline="\n" is load-bearing: without it this file is written with CRLF on
+    # Windows, and `sha256sum -c` on any Unix then reads the carriage return as
+    # part of the file name, so all 179 entries fail to open even though the
+    # payload is intact. Fixed in v1.0.3; reproduce.sh also strips CR defensively.
+    (DEP / "checksums.sha256").write_text(
+        "\n".join(rows) + "\n", encoding="utf-8", newline="\n"
+    )
     total = sum(p.stat().st_size for p in tree(DEP))
     print("  checksums.sha256   %d files, %.1f MB" % (len(rows), total / 1e6))
 

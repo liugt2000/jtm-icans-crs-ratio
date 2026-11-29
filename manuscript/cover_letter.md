@@ -31,8 +31,8 @@ implied.
 
 Every layer is primary data: FDA FAERS case-level records, EudraVigilance counts retrieved
 independently, Human Protein Atlas single-nucleus expression, GEO perturbation series, and
-curated interaction databases. Seventy files are deposited with full SHA-256 digests
-(aggregate `653a2416f76c50f0236f80d2ebdc7a1cbec98b1cfc577ee9b795ed00b2dd4d0f`); the pipeline
+curated interaction databases. Sixty-six files are deposited with full SHA-256 digests
+(aggregate `323dd759cf98a18228b69bc98071511d2faf43f4725a6791db5ab92effc5d043`); the pipeline
 runs from retrieval to figure as `src/00`–`src/96`; the derived results, the frozen inputs and
 the code are deposited at 10.5281/zenodo.24536542, and a RECORD/STROBE checklist is enclosed.
 

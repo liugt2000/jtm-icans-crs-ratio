@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-11-26T07:10:15Z",
-  "n_files": 70,
+  "generated_utc": "2026-11-28T23:53:26Z",
+  "n_files": 66,
   "files": [
     {
       "path": "data/cases_icans_crs.jsonl",
@@ -267,6 +267,14 @@
       "mtime_utc": "2026-11-17T06:21:10Z"
     },
     {
+      "path": "out/github_public_release.json",
+      "bytes": 187,
+      "sha256": "00bd8cffc7d46ff2d7debd5002a5028d17066a7db53b150f7b8a09bc369cb212",
+      "role": "derived_output",
+      "source": "",
+      "mtime_utc": "2026-11-26T07:55:01Z"
+    },
+    {
       "path": "out/holdout.json",
       "bytes": 2394,
       "sha256": "d4777c3ca38ba2977ad113646484bea210c8aac75d6f18a08bf7e49dc996a759",
@@ -283,22 +291,6 @@
       "mtime_utc": "2026-11-20T23:07:09Z"
     },
     {
-      "path": "out/legacy_count_reconciliation.json",
-      "bytes": 109,
-      "sha256": "74ba075a121beaf3374f0f8115e4bbc8a8fe6106e5b457fdc4513aebf66413b9",
-      "role": "derived_output",
-      "source": "",
-      "mtime_utc": "2026-11-20T23:18:55Z"
-    },
-    {
-      "path": "out/legacy_pages.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "role": "derived_output",
-      "source": "",
-      "mtime_utc": "2026-11-20T23:21:27Z"
-    },
-    {
       "path": "out/legacy_products.csv",
       "bytes": 2807,
       "sha256": "ed2d4f5c37446f39d92b1f657d37084939b60e9bbc25d1cf3371d634fcd8b983",
@@ -313,14 +305,6 @@
       "role": "derived_output",
       "source": "",
       "mtime_utc": "2026-11-20T23:49:53Z"
-    },
-    {
-      "path": "out/legacy_run.log",
-      "bytes": 835,
-      "sha256": "615c96d90eafc439b88eebc4d188ba249b6bd747ff592f9cfc1aae326f1c9da6",
-      "role": "derived_output",
-      "source": "",
-      "mtime_utc": "2026-11-20T23:17:26Z"
     },
     {
       "path": "out/localisation_hpa.json",
@@ -451,14 +435,6 @@
       "mtime_utc": "2026-11-25T14:20:52Z"
     },
     {
-      "path": "out/positive_control.log",
-      "bytes": 10616,
-      "sha256": "386b3d49ee79b3ade59848f1bec7a350a0d2d75b7452f71a7d8bde43d6744b06",
-      "role": "derived_output",
-      "source": "",
-      "mtime_utc": "2026-11-25T14:20:52Z"
-    },
-    {
       "path": "out/positive_control_samples.npz",
       "bytes": 479147,
       "sha256": "50c63c3ba8dea73a270d37acc4aba846744233e55b1943a7c80f58c5afdbfb67",
@@ -505,14 +481,6 @@
       "role": "derived_output",
       "source": "",
       "mtime_utc": "2026-11-16T08:47:53Z"
-    },
-    {
-      "path": "out/refs_run.log",
-      "bytes": 1845,
-      "sha256": "53baef9efd76817d94fa0d8eb4559acbd9eba568379e64c18c600a4e8877602b",
-      "role": "derived_output",
-      "source": "",
-      "mtime_utc": "2026-11-16T10:00:25Z"
     },
     {
       "path": "out/refs_verification.csv",

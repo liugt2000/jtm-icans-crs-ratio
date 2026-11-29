@@ -1026,7 +1026,7 @@ than discovered by a reader.
    vector copy number, binder affinity, lymphodepletion intensity, or year of approval. With two
    CD28 products, both CD19 and both in lymphoma, none is separable.
 
-###### Coarse-graining statement
+####### Coarse-graining statement
 
 *Scale.* The model is at the tissue scale: three lumped compartments (effector burden, systemic
 cytokine exposure, endothelial injury) integrated over weeks, with no spatial or cellular
@@ -1160,8 +1160,8 @@ All derived materials are deposited at https://doi.org/10.5281/zenodo.24536542, 
 the most recent version of a timestamped archive with a DOI, so editors and reviewers need no
 separate access route. It holds the
 frozen extracts, every result table and JSON behind a number here, all figures and supplementary
-tables, the prespecified analysis plan, the SHA-256 lock over the 70 deposited objects
-(`653a2416…dd4d0f`), and the code with pinned dependencies and every seed written into the JSON it
+tables, the prespecified analysis plan, the SHA-256 lock over the 66 deposited objects
+(`323dd759…c5d043`), and the code with pinned dependencies and every seed written into the JSON it
 produced. Re-running the case-level scripts from the deposited extract reproduces every file they
 write byte for byte. A second script re-derives every per-product ratio from the deposited extract
 alone, and a third re-checks every reported number against the file that produced it. Code is kept
