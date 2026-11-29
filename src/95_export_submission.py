@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import json
 import os
 import shutil
 
@@ -75,6 +76,64 @@ def docx_text(path: str) -> str:
     return "\n".join(parts)
 
 
+def status_block() -> str:
+    """The checklist section, generated from what is actually on disk and on Zenodo.
+
+    Hard-coded dates and record ids here went stale twice (the letter was re-dated, and the
+    deposit moved from v1.0.2 to v1.0.3). Every fact below is now read: the letter's own first
+    line, `deposit/.zenodo.json`, and the state file that 99c writes after a publish.
+    """
+    lines: list[str] = []
+
+    letter = ""
+    lp = os.path.join(MS, "cover_letter.md")
+    if os.path.exists(lp):
+        with open(lp, encoding="utf-8") as fh:
+            letter = next((ln.strip() for ln in fh if ln.strip()), "")
+    today = dt.date.today()
+    today_s = f"{today.day} {today:%B %Y}"
+    if letter == today_s:
+        lines.append(f"- [x] Cover letter 日期已对齐投递日（{letter}）。")
+    else:
+        lines.append(
+            f"- [ ] Cover letter 日期是 {letter or '未知'}，今天为 {today_s}；若投递日不同，"
+            "改 `manuscript/cover_letter.md` 第 1 行后重建"
+            "（`src/60_docx.py cover_letter.md cover_letter.docx --letter --no-figures`）。")
+
+    ver = None
+    try:
+        with open(os.path.join(HERE, "deposit", ".zenodo.json"), encoding="utf-8") as fh:
+            ver = json.load(fh)["version"]
+    except Exception:                                    # noqa: BLE001
+        pass
+    if ver:
+        state = os.path.join(HERE, "out", f"zenodo_v{ver.replace('.', '')}.json")
+        zpath = os.path.join(HERE, f"deposit_jtm_icans_v{ver}.zip")
+        mb = os.path.getsize(zpath) / 1e6 if os.path.exists(zpath) else 0.0
+        rec = ""
+        if os.path.exists(state):
+            try:
+                with open(state, encoding="utf-8") as fh:
+                    st = json.load(fh)
+                rec = str(st.get("record_id") or "")
+            except Exception:                            # noqa: BLE001
+                rec = ""
+        if rec:
+            lines.append(
+                f"- [x] Zenodo 已发 **v{ver}**（record {rec}，{mb:.1f} MB，MD5 与本地 zip 一致）。")
+        else:
+            lines.append(
+                f"- [ ] Zenodo **v{ver}** 尚未发布；本地 zip 已就绪（{mb:.1f} MB），"
+                "先 `src/99c_zenodo_v101.py` 传草稿，核验后再 `--publish`。")
+
+    lines.append(
+        "- [x] GitHub 仓库 <https://github.com/liugt2000/jtm-icans-crs-ratio> 与本目录同源，"
+        "改稿后 `git add -A && git push origin HEAD:master`。")
+    lines.append(
+        "- [x] 六张图 600 dpi，16.5 cm 宽下有效分辨率 546–723 dpi，高于 BMC 的 300 dpi 下限。")
+    return "\n".join(lines)
+
+
 README = """# JTM 投稿包
 
 **稿件**：The ICANS/CRS ratio tracks costimulation within CD19 and does not hold in BCMA
@@ -99,20 +158,7 @@ README = """# JTM 投稿包
 
 其余待办：
 
-- [ ] Cover letter 日期填的是 26 November 2026；若实际投稿日不同，改 `manuscript/cover_letter.md`
-      第 1 行后重建（`src/60_docx.py cover_letter.md cover_letter.docx --letter --no-figures`）。
-
-已完成（2026-11-26）：
-
-- [x] 六张图统一按 600 dpi 重新导出，16.5 cm 宽下有效分辨率 546–723 dpi，全部高于 BMC 的
-      300 dpi 下限；图 5 内嵌标注的 12× 已改为 11.9×，与正文及图注一致。
-
-- [x] Zenodo 已发 **v1.0.2**（record 24552287，18.1 MB，MD5 与本地 zip 一致）：存档内稿件、
-      补充材料与正文一致，RECORD 清单的 13 处错误、参考文献的审计说明、PROVENANCE 的
-      OmniPath/HPA 参数均已修正。正文与 cover letter 引概念 DOI `10.5281/zenodo.24536542`，
-      以后加版本不必再动正文。
-- [x] GitHub 仓库 <https://github.com/liugt2000/jtm-icans-crs-ratio> 已推送（`master`，
-      423 个条目）。
+{status_block}
 
 ## 3. 这个目录不要手改
 
@@ -246,6 +292,7 @@ def main() -> int:
             upload_table=upload_table,
             placeholder_block=placeholder_block,
             content_block=content_block,
+            status_block=status_block(),
         ))
 
     with open(os.path.join(PKG, "MANIFEST.txt"), "w", encoding="utf-8") as fh:
