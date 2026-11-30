@@ -26,27 +26,33 @@ def kb(path: str) -> str:
 
 FRONT = """# The ICANS/CRS ratio tracks costimulation within CD19 and does not hold in BCMA
 
-Ying Zhu1,$, Heyong Wang2,$, Chengya Zhang3 and Gentao Liu2,4*
+Ying Zhu1,$, Chengya Zhang2,$, Gentao Liu3,4* and Shuang Sha4,5*
 
 1 Department of Clinical Blood Transfusion, First Affiliated Hospital of Zhejiang Chinese
 Medical University, No. 54 Youdian Road, Hangzhou, Zhejiang, China, 310000. E-mail:
 oneinlove_1@sohu.com
 
-2 Central Laboratory, Innovation and Incubation Center, Shanghai Pulmonary Hospital, School of
-Medicine, Tongji University, 507 Zhengmin Rd, Yangpu District, Shanghai, China. Email:
-heyongwang@hotmail.com; ORCID: 0000-0001-5841-2508
-
-3 Department of General Medicine, Beicai Community Health Service of Pudong New Area, Shanghai,
+2 Department of General Medicine, Beicai Community Health Service of Pudong New Area, Shanghai,
 China. Email: janeyykk@163.com
 
-4 Shanghai Cellpeutics Biotechnology Co. Ltd., 1369 Kangqiao Rd, Pudong District, Shanghai,
-China
+3 Shanghai Cellpeutics Biotechnology Co. Ltd., 1369 Kangqiao Rd, Pudong District, Shanghai,
+China. Email: liugt@cellpeutics.cn; ORCID: 0009-0004-3591-7190
+
+4 Shanghai Key Laboratory of Molecular Imaging, Jiading District Central Hospital Affiliated
+Shanghai University of Medicine and Health Sciences, Shanghai 201800, China. Email:
+shas@sumhs.edu.cn; ORCID: 0000-0002-9372-5654
+
+5 Shanghai Key Laboratory of Molecular Imaging, Shanghai University of Medicine and Health
+Sciences, Shanghai 201318, China
 
 $ These authors contributed equally to this work.
 
-* Correspondence: Gentao Liu, Shanghai Pulmonary Hospital, School of Medicine, Tongji
-University, 507 Zhengmin Rd, Yangpu District, Shanghai, China. Email: liugt@cellpeutics.cn;
-ORCID: 0009-0004-3591-7190
+*Correspondence: Gentao Liu, Shanghai Cellpeutics Biotechnology Co. Ltd., 1369 Kangqiao Rd,
+Pudong District, Shanghai, China. Email: liugt@cellpeutics.cn; ORCID: 0009-0004-3591-7190
+
+*Correspondence: Shuang Sha, Shanghai Key Laboratory of Molecular Imaging, Jiading District
+Central Hospital Affiliated Shanghai University of Medicine and Health Sciences, Shanghai
+201800, China. Email: shas@sumhs.edu.cn; ORCID: 0000-0002-9372-5654
 
 ---
 

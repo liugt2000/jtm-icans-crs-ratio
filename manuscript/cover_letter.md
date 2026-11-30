@@ -1,4 +1,4 @@
-29 November 2026
+30 November 2026
 
 The Editorial Office
 
@@ -48,9 +48,11 @@ for the content, as stated in the Declarations.
 
 Yours sincerely,
 
-Gentao Liu
+Gentao Liu and Shuang Sha
 
-Shanghai Pulmonary Hospital, School of Medicine, Tongji University, 507 Zhengmin Rd,
-Yangpu District, Shanghai, China
+Gentao Liu: Shanghai Cellpeutics Biotechnology Co. Ltd., 1369 Kangqiao Rd, Pudong District,
+Shanghai, China. liugt@cellpeutics.cn
 
-liugt@cellpeutics.cn
+Shuang Sha: Shanghai Key Laboratory of Molecular Imaging, Jiading District Central Hospital
+Affiliated Shanghai University of Medicine and Health Sciences, Shanghai 201800, China.
+shas@sumhs.edu.cn

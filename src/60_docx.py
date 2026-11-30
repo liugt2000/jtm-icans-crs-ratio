@@ -157,7 +157,12 @@ def add_runs(par, text: str) -> None:
             continue
         if piece.startswith("**") and piece.endswith("**"):
             r = par.add_run(piece[2:-2]); r.bold = True
-        elif piece.startswith("*") and piece.endswith("*") and len(piece) > 2:
+        elif (piece.startswith("*") and piece.endswith("*") and len(piece) > 2
+              and not piece[1].isspace() and not piece[-2].isspace()):
+            # CommonMark: an emphasis delimiter may not be followed (or preceded) by
+            # whitespace.  Without this guard the two correspondence marks on the author
+            # line, "* and Shuang Sha4,5*", were read as italics and both asterisks
+            # disappeared from the rendered title page.
             r = par.add_run(piece[1:-1]); r.italic = True
         elif piece.startswith("`") and piece.endswith("`"):
             r = par.add_run(piece[1:-1]); r.font.name = "Consolas"; r.font.size = Pt(9.5)

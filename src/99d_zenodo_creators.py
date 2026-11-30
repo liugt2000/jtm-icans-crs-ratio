@@ -41,12 +41,6 @@ CREATORS = [
         "orcid": None,
     },
     {
-        "name": "Wang, Heyong",
-        "affiliation": ("Central Laboratory, Innovation and Incubation Center, Shanghai Pulmonary "
-                        "Hospital, School of Medicine, Tongji University, Shanghai, China"),
-        "orcid": "0000-0001-5841-2508",
-    },
-    {
         "name": "Zhang, Chengya",
         "affiliation": ("Department of General Medicine, Beicai Community Health Service of "
                         "Pudong New Area, Shanghai, China"),
@@ -54,9 +48,15 @@ CREATORS = [
     },
     {
         "name": "Liu, Gentao",
-        "affiliation": ("Shanghai Pulmonary Hospital, School of Medicine, Tongji University, "
-                        "Shanghai, China"),
+        "affiliation": ("Shanghai Cellpeutics Biotechnology Co. Ltd., Shanghai, China"),
         "orcid": "0009-0004-3591-7190",
+    },
+    {
+        "name": "Sha, Shuang",
+        "affiliation": ("Shanghai Key Laboratory of Molecular Imaging, Jiading District Central "
+                        "Hospital Affiliated Shanghai University of Medicine and Health Sciences, "
+                        "Shanghai, China"),
+        "orcid": "0000-0002-9372-5654",
     },
 ]
 

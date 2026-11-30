@@ -53,15 +53,18 @@ hold no equity, consultancy, patent or advisory relationship with any of those m
 **Funding**
 
 The study was partly supported by Natural Science Foundation of Zhejiang Province, Exploration
-Project (LY22H290002), China Postdoctoral Science Foundation (2023M733565) and National Natural
-Science Foundation of China (81871861, 82004129).
+Project (LY22H290002), China Postdoctoral Science Foundation (2023M733565), National Natural
+Science Foundation of China (82004129), the Construction Project of Shanghai Key Laboratory of
+Molecular Imaging (18DZ2260400) and the Bairenku Project of Shanghai University of Medicine and
+Health Sciences (A3-2601-26-311009). The funding sources had no role in study design, data
+collection, analysis, interpretation, or manuscript preparation.
 
 **Authors' contributions**
 
 Y.Z. conceived and designed the study, performed the data extraction and statistical analysis,
-and drafted the manuscript. H.W. contributed to the prespecified definitions and the clinical
-interpretation of the results. C.Z. conducted project administration, resources and software
-validation. G.L. supervised the project and critically revised the manuscript. All authors read
+and drafted the manuscript. C.Z. contributed to the prespecified definitions and the clinical
+interpretation of the results. G.L. conducted project administration, resources and software
+validation. S.S. supervised the project and critically revised the manuscript. All authors read
 and approved the final manuscript.
 
 **Acknowledgements**
