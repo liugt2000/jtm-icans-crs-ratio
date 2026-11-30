@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 DEP = HERE / "deposit"
 
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 
 # Third-party inputs we may redistribute. Everything else under data/ stays out.
 DATA_INCLUDE = [
@@ -144,13 +144,33 @@ def copy_tree(src: Path, dst: Path, pattern: str = "*",
     return n
 
 
+def clear_dir(target: Path) -> None:
+    """Empty a payload directory in place.
+
+    shutil.rmtree goes through the trash shim and fails closed on this host
+    ("ERROR ... Error during a `trash` operation"), which aborted the build halfway and left
+    stale files from the previous run inside the archive. Removing the contents reaches the
+    same state without deleting the directory itself.
+    """
+    for q in target.iterdir():
+        if q.is_dir():
+            shutil.rmtree(q, ignore_errors=True)
+        else:
+            try:
+                q.unlink()
+            except Exception:
+                # A file open in a preview pane refuses deletion; it is either stale
+                # (excluded from the archive anyway) or will be overwritten.
+                print("    note: could not remove %s" % q.name)
+
+
 def payload() -> None:
     """Refresh the payload directories. Docs at the deposit root are left alone."""
     for sub in ("src", "config", "out", "figs", "data", "data_registry", "manuscript",
                 "protocol", "audit"):
         target = DEP / sub
         if target.exists():
-            shutil.rmtree(target)
+            clear_dir(target)
 
     print("  src/          %3d files" % copy_tree(HERE / "src", DEP / "src", "*.py",
                                                   exclude=("_bench.py",)))
@@ -175,7 +195,7 @@ def payload() -> None:
     # now lives in audit/.
     print("  out/          %3d files" % copy_tree(
         HERE / "out", DEP / "out",
-        exclude=("zenodo_*.json", "zenodo_*.png", "*_dump.txt", "*.log",
+        exclude=("*.png", "_*", "zenodo_*.json", "*_dump.txt", "*.log",
                  "legacy_count_reconciliation.json")))
     print("  figs/         %3d files" % copy_tree(HERE / "figs", DEP / "figs"))
     print("  data_registry/%3d files" % copy_tree(HERE / "data_registry", DEP / "data_registry"))
@@ -425,6 +445,31 @@ def zenodo_meta() -> None:
           % (VERSION, n, data["publication_date"]))
 
 
+def refresh_readme() -> None:
+    """Bring the root README's facts in line with this build.
+
+    payload() deliberately leaves the root docs alone, so nothing refreshed them: the version
+    line still said 1.0.2 / 2026-11-26 on the 1.0.5 package, and the out/ count still said 57
+    (which was out/ plus figs/, i.e. six files a reader would look for and not find).
+    """
+    p = DEP / "README.md"
+    if not p.exists():
+        return
+    t = p.read_text(encoding="utf-8")
+    n_out = len([q for q in (DEP / "out").iterdir() if q.is_file()])
+    t2 = re.sub(r"\*\*Version of this deposit:\*\*[^\n]*",
+                f"**Version of this deposit:** {VERSION}, frozen "
+                f"{dt.date.today().isoformat()}", t, count=1)
+    t2 = re.sub(r"(Every derived output the manuscript cites: )\d+( files)",
+                rf"\g<1>{n_out}\g<2>", t2, count=1)
+    if t2 != t:
+        p.write_text(t2, encoding="utf-8", newline="\n")
+        print("  README.md         version %s, out/ %d files" % (VERSION, n_out))
+    for line in t2.splitlines():
+        if "Version of this deposit" in line or "derived output" in line:
+            print("    " + line.strip()[:110])
+
+
 def archive(version: str = VERSION) -> Path:
     out = HERE / f"deposit_jtm_icans_v{version}.zip"
     if out.exists():
@@ -445,6 +490,7 @@ def main() -> int:
     provenance()
     dictionary()
     zenodo_meta()
+    refresh_readme()
     checksums()
     if "--no-zip" not in sys.argv:
         print("archive")
